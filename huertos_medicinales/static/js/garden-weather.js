@@ -123,6 +123,6 @@
       catch(error) {status.textContent=error.name==='AbortError' ? 'No se pudo guardar. Intenta nuevamente.' : error.message;}
       finally {button.disabled=false;}
     });
-    load();
+    void load();
   });
 })();

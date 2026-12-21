@@ -6,6 +6,7 @@ from django.contrib.auth.decorators import login_required
 from django.http import Http404
 from django.shortcuts import redirect
 from django.shortcuts import render
+from django.views.decorators.http import require_GET
 from django.views.decorators.http import require_http_methods
 
 from .catalogo import LECCIONES
@@ -130,10 +131,12 @@ def learning_context(request, *, preview=False):  # noqa: C901
 
 
 @login_required
+@require_GET
 def dashboard(request):
     return render(request, "pages/learning.html", learning_context(request))
 
 
+@require_GET
 def preview(request):
     return render(
         request,
@@ -198,6 +201,7 @@ def lesson(request, slug):
 
 
 @login_required
+@require_GET
 def plant(request, slug):
     item = next((entry for entry in PLANTAS if entry["slug"] == slug), None)
     if item is None:

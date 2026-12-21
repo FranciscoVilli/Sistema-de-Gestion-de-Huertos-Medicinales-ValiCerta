@@ -11,6 +11,8 @@ from django.shortcuts import redirect
 from django.shortcuts import render
 from django.urls import reverse
 from django.utils import timezone
+from django.views.decorators.http import require_GET
+from django.views.decorators.http import require_http_methods
 from django.views.decorators.http import require_POST
 
 from huertos_medicinales.comunidades.gamificacion import evaluar_insignias
@@ -166,6 +168,7 @@ def notificaciones_de(user, today=None, vistas=frozenset()):
 
 
 @login_required
+@require_GET
 def calendario(request):
     today = timezone.localdate()
     selected = parse_date(request.GET.get("dia"), today)
@@ -256,6 +259,7 @@ def calendario(request):
 
 
 @login_required
+@require_http_methods(["GET", "POST"])
 def nueva(request, pk=None):
     instance = (
         get_object_or_404(

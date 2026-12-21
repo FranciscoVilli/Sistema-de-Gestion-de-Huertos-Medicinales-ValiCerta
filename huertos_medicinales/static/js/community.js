@@ -19,7 +19,7 @@
      changed=true;
      const dest=new URL(data.redirect,location.origin);
      if(dest.pathname==='/comunidades/'){location.href=dest;return;}
-     await openModal(dest);refreshMap();return;
+     await openModal(dest);void refreshMap();return;
     }
    }
    if(response.redirected){location.href=response.url;return;}
@@ -36,7 +36,7 @@
   const picker=document.createElement('input');picker.type='file';picker.accept='image/jpeg,image/png,image/webp';
   picker.onchange=async()=>{await openModal(link.href);const input=content.querySelector(`[name=${mode}]`);if(input&&picker.files.length){input.files=picker.files;input.dispatchEvent(new Event('change',{bubbles:true}));}};
   picker.oncancel=()=>openModal(link.href);picker.click();
- }else openModal(link.href);}
+ }else void openModal(link.href);}
  });
  document.addEventListener('submit',event=>{
   const form=event.target.closest('[data-community-form]');if(!form)return;
@@ -45,7 +45,7 @@
    (window.appConfirm?window.appConfirm(form.dataset.confirm):Promise.resolve(confirm(form.dataset.confirm))).then(ok=>{
     if(!ok)return;
     form.dataset.confirmed='1';
-    if(dialog&&dialog.open){const data=new FormData(form);openModal(form.action,{method:'POST',body:data});}
+    if(dialog&&dialog.open){const data=new FormData(form);void openModal(form.action,{method:'POST',body:data});}
     else form.requestSubmit();
     delete form.dataset.confirmed;
    });
@@ -53,7 +53,7 @@
   }
   if(!dialog||!dialog.open)return;
   event.preventDefault();
-  const data=new FormData(form);openModal(form.action,{method:'POST',body:data});
+  const data=new FormData(form);void openModal(form.action,{method:'POST',body:data});
  });
  if(dialog){dialog.querySelector('[data-close]').onclick=()=>dialog.close();dialog.addEventListener('click',event=>{if(event.target===dialog){const r=dialog.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)dialog.close();}});dialog.addEventListener('close',()=>{modalRequest++;lastTrigger?.focus();if(changed)location.reload();});}
  const mapElement=document.getElementById('community-map'),status=document.querySelector('[data-map-status]'),list=document.querySelector('[data-map-list]');
@@ -89,8 +89,8 @@
    if(!records.length)list.append(node('p','No hay jardines públicos por ahora.','map-list-empty'));
   }catch{status.textContent='No pudimos actualizar los jardines. Pulsa Actualizar para reintentar.';}finally{busy=false;}
  }
- document.querySelector('[data-map-refresh]')?.addEventListener('click',()=>{if(mapElement)refreshMap();else document.querySelector('.map-permission')?.scrollIntoView({behavior:'smooth',block:'center'});});
- refreshMap();setInterval(()=>{if(!document.hidden)refreshMap();},60000);
+ document.querySelector('[data-map-refresh]')?.addEventListener('click',()=>{if(mapElement)void refreshMap();else document.querySelector('.map-permission')?.scrollIntoView({behavior:'smooth',block:'center'});});
+ void refreshMap();setInterval(()=>{if(!document.hidden)void refreshMap();},60000);
 })();
 (() => {
  'use strict';

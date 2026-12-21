@@ -21,6 +21,7 @@ from django.shortcuts import render
 from django.urls import reverse
 from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_GET
+from django.views.decorators.http import require_http_methods
 from django.views.decorators.http import require_POST
 
 from huertos_medicinales.seguimiento.models import Jardin
@@ -53,6 +54,7 @@ from .rankings import standings
 PROFUNDIDAD_MAXIMA = 5
 
 
+@require_GET
 def reglas(request):
     return render(request, "comunidades/reglas.html")
 
@@ -242,6 +244,7 @@ def map_data(request):
 
 
 @never_cache
+@require_GET
 # Funcion extensa heredada; dividirla queda registrado como deuda tecnica (V2).
 def hub(request):  # noqa: C901, PLR0912, PLR0915
     section = request.GET.get("vista", "foro")
@@ -561,6 +564,7 @@ def success(request, url):
 
 @login_required
 @never_cache
+@require_http_methods(["GET", "POST"])
 # Funcion extensa heredada; dividirla queda registrado como deuda tecnica (V2).
 def question_edit(request, pk=None):  # noqa: C901, PLR0912
     item = get_object_or_404(visible_questions(request.user), pk=pk) if pk else None
@@ -688,6 +692,7 @@ def question_edit(request, pk=None):  # noqa: C901, PLR0912
 
 
 @never_cache
+@require_http_methods(["GET", "POST"])
 # Funcion extensa heredada; dividirla queda registrado como deuda tecnica (V2).
 def question(request, pk):  # noqa: C901, PLR0912, PLR0915
     item = get_object_or_404(
@@ -862,6 +867,7 @@ def question_action(request, pk):
 
 @login_required
 @never_cache
+@require_http_methods(["GET", "POST"])
 def answer_edit(request, pk):
     item = get_object_or_404(
         Respuesta,
@@ -912,6 +918,7 @@ def answer_edit(request, pk):
 
 @login_required
 @never_cache
+@require_http_methods(["GET", "POST"])
 def profile_edit(request):
     item = PerfilComunitario.objects.filter(usuario=request.user).first()
     form = PerfilForm(
@@ -942,6 +949,7 @@ def profile_edit(request):
 
 
 @never_cache
+@require_GET
 def profile(request, pk):
     item = get_object_or_404(
         PerfilComunitario,
@@ -1027,6 +1035,7 @@ def share(request, pk):
 @login_required
 @require_profile
 @never_cache
+@require_http_methods(["GET", "POST"])
 def group_create(request):
     form = GrupoForm(request.POST or None)
     if request.method == "POST" and form.is_valid():

@@ -9,6 +9,7 @@ from django.contrib.messages.views import SuccessMessageMixin
 from django.shortcuts import redirect
 from django.urls import reverse
 from django.utils.http import url_has_allowed_host_and_scheme
+from django.views.decorators.http import require_GET
 from django.views.decorators.http import require_POST
 from django.views.generic import DetailView
 from django.views.generic import RedirectView
@@ -76,6 +77,7 @@ class UserRedirectView(LoginRequiredMixin, RedirectView):
 user_redirect_view = UserRedirectView.as_view()
 
 
+@require_GET
 def entry(request):
     """Open the application at login, or the workspace for an active session."""
 

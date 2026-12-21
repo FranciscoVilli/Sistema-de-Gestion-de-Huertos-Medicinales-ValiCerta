@@ -9,6 +9,7 @@ from django.shortcuts import redirect
 from django.shortcuts import render
 from django.urls import reverse
 from django.views.decorators.cache import never_cache
+from django.views.decorators.http import require_GET
 from django.views.decorators.http import require_http_methods
 from django.views.decorators.http import require_POST
 
@@ -28,6 +29,7 @@ from .recomendaciones import recomendar_suelo_agua_abono
 
 
 @never_cache
+@require_GET
 def ranking(request):
 
     rows = standings(request.user)
@@ -47,6 +49,7 @@ def ranking(request):
 
 
 @never_cache
+@require_GET
 def detalle(request, pk):
     allowed = Q(estado=Comunidad.Estado.PUBLICADA)
     if request.user.is_authenticated:
@@ -78,6 +81,7 @@ def detalle(request, pk):
 
 
 @login_required
+@require_GET
 def propias(request):
     page = Paginator(Comunidad.objects.filter(responsable=request.user), 12).get_page(
         request.GET.get("page"),
@@ -215,6 +219,7 @@ def solicitar_membresia(request, pk):
 
 
 @login_required
+@require_GET
 def gestionar_miembros(request, pk):
     comunidad = get_object_or_404(Comunidad, pk=pk, responsable=request.user)
     miembros = comunidad.miembros.select_related("usuario").prefetch_related("talentos")

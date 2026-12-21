@@ -3,6 +3,7 @@ from django.http import Http404
 from django.shortcuts import get_object_or_404
 from django.shortcuts import render
 from django.utils import timezone
+from django.views.decorators.http import require_GET
 
 from huertos_medicinales.aprendizaje.medicinal import FICHAS_MEDICINALES
 from huertos_medicinales.aprendizaje.services import estado
@@ -21,6 +22,7 @@ HORA_NOCHE = 19
 
 
 @login_required
+@require_GET
 # Funcion extensa heredada; dividirla queda registrado como deuda tecnica (V2).
 def inicio(request):  # noqa: C901, PLR0915
     learning = estado(request.user)

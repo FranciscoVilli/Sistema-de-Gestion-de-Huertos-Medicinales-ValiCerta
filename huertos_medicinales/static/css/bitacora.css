@@ -24,7 +24,7 @@
 .bitacora-card{flex:1;display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px;min-width:0}
 .bitacora-type-icon{font-size:20px;flex-shrink:0}
 .bitacora-card-body{flex:1;min-width:0}
-.bitacora-card-body h2{margin:0 0 6px;font-size:16px;font:700 16px Georgia,serif}
+.bitacora-card-body h2{margin:0 0 6px;font:700 16px Georgia,serif}
 .bitacora-resultado,.bitacora-duda{margin:4px 0;font-size:13px;color:var(--ink);overflow-wrap:anywhere}
 .bitacora-foto{width:92px;height:92px;object-fit:cover;border-radius:12px;flex-shrink:0}
 .bitacora-empty{list-style:none;margin-left:-18px;color:var(--muted)}

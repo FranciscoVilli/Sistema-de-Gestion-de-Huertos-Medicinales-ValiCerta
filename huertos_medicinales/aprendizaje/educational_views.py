@@ -8,6 +8,7 @@ from django.shortcuts import redirect
 from django.shortcuts import render
 from django.urls import reverse
 from django.utils import timezone
+from django.views.decorators.http import require_GET
 from django.views.decorators.http import require_http_methods
 
 from .catalogo import PLANTAS
@@ -41,6 +42,7 @@ from .module_visuals import module_cover
 
 
 @login_required
+@require_GET
 def catalog(request):
     blocks = list(BloqueEducativo.objects.prefetch_related("capitulos").all())
     progress_by_id = {row["chapter"].pk: row for row in chapter_progress(request.user)}
@@ -53,6 +55,7 @@ def catalog(request):
 
 
 @login_required
+@require_GET
 def chapter(request, slug):
     chapter = get_object_or_404(CapituloEducativo, slug=slug, estado__in=VISIBLE)
     if not chapter_unlocked(request.user, chapter):
@@ -104,6 +107,7 @@ def chapter(request, slug):
 
 
 @login_required
+@require_GET
 def block_detail(request, pk):
     block = get_object_or_404(BloqueEducativo, pk=pk)
     chapters = list(block.capitulos.exclude(estado="archivado"))
@@ -334,6 +338,7 @@ def assessment(request, slug):
 
 
 @login_required
+@require_GET
 def result(request, pk):
     attempt = get_object_or_404(
         IntentoCapitulo,
@@ -358,6 +363,7 @@ def result(request, pk):
 
 
 @login_required
+@require_GET
 def achievements(request):
     return render(
         request,
