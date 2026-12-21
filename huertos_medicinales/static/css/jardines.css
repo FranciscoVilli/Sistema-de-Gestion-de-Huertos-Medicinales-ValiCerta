@@ -30,3 +30,25 @@
 @media(max-width:800px){.tips-banner{flex-direction:column;align-items:stretch}}
 /* Place all six planting positions on the open courtyard floor. */
 .slot-1{left:44%;top:51%}.slot-2{left:59%;top:54%}.slot-3{left:74%;top:60%}.slot-4{left:34%;top:66%}.slot-5{left:50%;top:73%}.slot-6{left:66%;top:81%}
+
+/* Garden-type picker (panel/jardin_form.html). */
+.scene-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;border:0;padding:0;margin:10px 0 0}
+.scene-choice{position:relative;cursor:pointer;min-width:0}
+.scene-choice input{position:absolute;opacity:0;width:1px;height:1px}
+.scene-choice-card{position:relative;display:flex;flex-direction:column;overflow:hidden;border:2px solid #e0e4d6;border-radius:15px;background:#fdfdf7;box-shadow:0 3px 4px #2438210d;transition:border-color .15s}
+.scene-choice-card img{display:block;width:100%;height:90px;object-fit:cover}
+.scene-choice-card strong{text-align:center;padding:9px 6px;font:700 13px Arial,sans-serif}
+.scene-choice .choice-check{display:none;position:absolute;left:8px;top:8px;width:24px;height:24px;border:2px solid white;border-radius:50%;background:#3d642e;color:white;text-align:center;line-height:20px;font-weight:700}
+.scene-choice input:checked+.scene-choice-card{border-color:#375d26;box-shadow:0 0 0 2px #c5dbaa}
+.scene-choice input:checked+.scene-choice-card .choice-check{display:block}
+.scene-choice input:focus-visible+.scene-choice-card{outline:3px solid #779d47;outline-offset:4px}
+@media(max-width:600px){.scene-options{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Per-scene slot positions: each illustration frames its open space differently.
+   Specificity must beat `.home-botanical .slot-N` (loaded after this file on
+   panel/inicio.html), hence the repeated `.terrace-scene.escena-*` scoping. */
+.terrace-scene.escena-balcon .slot-1{left:30%;top:60%}.terrace-scene.escena-balcon .slot-2{left:48%;top:57%}.terrace-scene.escena-balcon .slot-3{left:65%;top:62%}.terrace-scene.escena-balcon .slot-4{left:24%;top:75%}.terrace-scene.escena-balcon .slot-5{left:44%;top:80%}.terrace-scene.escena-balcon .slot-6{left:62%;top:86%}
+.terrace-scene.escena-terreno .slot-1{left:35%;top:58%}.terrace-scene.escena-terreno .slot-2{left:52%;top:55%}.terrace-scene.escena-terreno .slot-3{left:68%;top:60%}.terrace-scene.escena-terreno .slot-4{left:25%;top:72%}.terrace-scene.escena-terreno .slot-5{left:46%;top:78%}.terrace-scene.escena-terreno .slot-6{left:65%;top:85%}
+.terrace-scene.escena-interior .slot-1{left:38%;top:62%}.terrace-scene.escena-interior .slot-2{left:55%;top:60%}.terrace-scene.escena-interior .slot-3{left:70%;top:66%}.terrace-scene.escena-interior .slot-4{left:28%;top:76%}.terrace-scene.escena-interior .slot-5{left:48%;top:82%}.terrace-scene.escena-interior .slot-6{left:66%;top:88%}
+.terrace-scene.escena-piso .slot-1{left:25%;top:55%}.terrace-scene.escena-piso .slot-2{left:45%;top:52%}.terrace-scene.escena-piso .slot-3{left:65%;top:55%}.terrace-scene.escena-piso .slot-4{left:20%;top:70%}.terrace-scene.escena-piso .slot-5{left:45%;top:72%}.terrace-scene.escena-piso .slot-6{left:70%;top:72%}
+.terrace-scene.escena-colgado .slot-1{left:28%;top:48%}.terrace-scene.escena-colgado .slot-2{left:40%;top:46%}.terrace-scene.escena-colgado .slot-3{left:52%;top:48%}.terrace-scene.escena-colgado .slot-4{left:64%;top:46%}.terrace-scene.escena-colgado .slot-5{left:82%;top:34%}.terrace-scene.escena-colgado .slot-6{left:92%;top:40%}

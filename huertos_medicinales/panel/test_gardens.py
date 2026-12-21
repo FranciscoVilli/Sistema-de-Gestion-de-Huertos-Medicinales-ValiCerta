@@ -72,7 +72,10 @@ def test_empty_garden_and_creation(client, setup):
     assert response.context["libres"] == 6
     assert response.context["seleccionada"] is None
     assert response.content.count(b"empty-ring") == 6
-    response = client.post(reverse("garden_new"), {"nombre": "Segundo jardín"})
+    response = client.post(
+        reverse("garden_new"),
+        {"nombre": "Segundo jardín", "tipo": "balcon"},
+    )
     assert response.status_code == 302
     assert response.url == reverse("workspace") + f"?jardin={g.pk}"
     assert Jardin.objects.filter(propietario=u).count() == 1
@@ -87,9 +90,40 @@ def test_empty_garden_and_creation(client, setup):
             espacio="Ventana",
             objetivo="Observar",
         )
-    response = client.post(reverse("garden_new"), {"nombre": "Segundo jardín"})
+    response = client.post(
+        reverse("garden_new"),
+        {"nombre": "Segundo jardín", "tipo": "balcon"},
+    )
     assert response.status_code == 302
     assert Jardin.objects.filter(propietario=u).count() == 2
+
+
+def test_garden_type_selection_sets_scene(client, django_user_model):
+    u = django_user_model.objects.create_user(email="scene-test@example.com")
+    client.force_login(u)
+    response = client.post(
+        reverse("garden_new"),
+        {"nombre": "Mi colgado", "tipo": "colgado"},
+    )
+    assert response.status_code == 302
+    nuevo = Jardin.objects.get(propietario=u, nombre="Mi colgado")
+    assert nuevo.tipo == "colgado"
+    response = client.get(reverse("workspace"), {"jardin": nuevo.pk})
+    assert "escena-colgado" in response.content.decode()
+    assert response.content.count(b"jardin-colgado.png") == 1
+
+
+def test_garden_creation_requires_a_type(client, django_user_model):
+    u = django_user_model.objects.create_user(email="no-scene-test@example.com")
+    client.force_login(u)
+    assert (
+        client.post(
+            reverse("garden_new"),
+            {"nombre": "Sin tipo elegido"},
+        ).status_code
+        == 200
+    )
+    assert Jardin.objects.filter(propietario=u, nombre="Sin tipo elegido").count() == 0
 
 
 def test_place_move_release_preserves_crop(client, setup):

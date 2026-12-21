@@ -9,6 +9,14 @@ from huertos_medicinales.aprendizaje.catalogo import PLANTAS
 
 
 class Jardin(models.Model):
+    class Tipo(models.TextChoices):
+        PATIO = "patio", "Patio de casa"
+        BALCON = "balcon", "Balcón"
+        TERRENO = "terreno", "Terreno abierto"
+        INTERIOR = "interior", "Dentro de casa"
+        COLGADO = "colgado", "Colgado en la pared"
+        PISO = "piso", "Terraza o piso"
+
     clima = models.JSONField(
         default=dict,
         blank=True,
@@ -16,6 +24,12 @@ class Jardin(models.Model):
     )
     propietario = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT)
     nombre = models.CharField("Nombre del jardín", max_length=80)
+    tipo = models.CharField(
+        "Tipo de espacio",
+        max_length=10,
+        choices=Tipo,
+        default=Tipo.PATIO,
+    )
     creado = models.DateTimeField(auto_now_add=True)
 
     class Meta:
