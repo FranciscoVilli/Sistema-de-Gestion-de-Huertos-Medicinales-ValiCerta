@@ -72,13 +72,16 @@ def test_empty_garden_and_creation(client, setup):
     assert response.context["libres"] == 6
     assert response.context["seleccionada"] is None
     assert response.content.count(b"empty-ring") == 6
+    # A new garden can be created at any time, even while an existing one
+    # (here still completely empty) has free spaces of its own.
     response = client.post(
         reverse("garden_new"),
         {"nombre": "Segundo jardín", "tipo": "balcon"},
     )
     assert response.status_code == 302
-    assert response.url == reverse("workspace") + f"?jardin={g.pk}"
-    assert Jardin.objects.filter(propietario=u).count() == 1
+    assert Jardin.objects.filter(propietario=u).count() == 2
+    segundo = Jardin.objects.get(propietario=u, nombre="Segundo jardín")
+    assert response.url == reverse("workspace") + f"?jardin={segundo.pk}"
     for posicion in range(1, 7):
         Practica.objects.create(
             participante=u,
@@ -92,10 +95,10 @@ def test_empty_garden_and_creation(client, setup):
         )
     response = client.post(
         reverse("garden_new"),
-        {"nombre": "Segundo jardín", "tipo": "balcon"},
+        {"nombre": "Tercer jardín", "tipo": "terreno"},
     )
     assert response.status_code == 302
-    assert Jardin.objects.filter(propietario=u).count() == 2
+    assert Jardin.objects.filter(propietario=u).count() == 3
 
 
 def test_garden_type_selection_sets_scene(client, django_user_model):
