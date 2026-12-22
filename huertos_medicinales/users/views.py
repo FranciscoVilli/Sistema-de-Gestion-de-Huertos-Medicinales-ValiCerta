@@ -15,6 +15,7 @@ from django.views.generic import DetailView
 from django.views.generic import RedirectView
 from django.views.generic import UpdateView
 
+from huertos_medicinales.comunidades.access import es_ministerio_trabajo
 from huertos_medicinales.users.forms import FotoPerfilForm
 from huertos_medicinales.users.forms import UserProfileForm
 from huertos_medicinales.users.models import User
@@ -80,5 +81,8 @@ user_redirect_view = UserRedirectView.as_view()
 @require_GET
 def entry(request):
     """Open the application at login, or the workspace for an active session."""
-
-    return redirect("workspace" if request.user.is_authenticated else "account_login")
+    if not request.user.is_authenticated:
+        return redirect("account_login")
+    if es_ministerio_trabajo(request.user):
+        return redirect("comunidades:auditoria")
+    return redirect("workspace")

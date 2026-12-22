@@ -58,9 +58,47 @@ def test_navigation_shows_auditoria_link_only_to_ministerio(
     client.force_login(other)
     content = client.get(reverse("comunidades:ranking")).content.decode()
     assert "Auditoría" not in content
+    assert "Mis comunidades" in content
     client.force_login(ministerio)
-    content = client.get(reverse("comunidades:ranking")).content.decode()
+    content = client.get(reverse("comunidades:auditoria")).content.decode()
     assert "Auditoría" in content
+    assert "Mis comunidades" not in content
+
+
+@pytest.mark.parametrize(
+    "nombre_url",
+    ["workspace", "learning", "calendar", "comunidades:listado", "comunidades:ranking"],
+)
+def test_ministerio_is_redirected_away_from_the_rest_of_the_app(
+    client,
+    ministerio,
+    nombre_url,
+):
+    client.force_login(ministerio)
+    response = client.get(reverse(nombre_url))
+    assert response.status_code == 302
+    assert response.url == reverse("comunidades:auditoria")
+
+
+def test_ministerio_can_still_reach_auditoria_and_log_out(client, ministerio):
+    client.force_login(ministerio)
+    assert client.get(reverse("comunidades:auditoria")).status_code == 200
+    assert client.post(reverse("account_logout")).status_code in (200, 302)
+
+
+def test_home_sends_ministerio_straight_to_auditoria(client, ministerio):
+    client.force_login(ministerio)
+    response = client.get(reverse("home"))
+    assert response.status_code == 302
+    assert response.url == reverse("comunidades:auditoria")
+
+
+def test_home_sends_other_users_to_workspace(client, django_user_model):
+    user = django_user_model.objects.create_user(email="normal@example.com")
+    client.force_login(user)
+    response = client.get(reverse("home"))
+    assert response.status_code == 302
+    assert response.url == reverse("workspace")
 
 
 def test_resumen_nacional_counts_across_all_communities(django_user_model):
