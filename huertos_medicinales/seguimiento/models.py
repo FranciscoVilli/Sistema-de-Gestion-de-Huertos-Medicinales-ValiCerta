@@ -17,6 +17,16 @@ class Jardin(models.Model):
         COLGADO = "colgado", "Colgado en la pared"
         PISO = "piso", "Terraza o piso"
 
+    class Cerca(models.TextChoices):
+        VIVA = "viva", "Cerca viva (plantas protectoras)"
+        NATURAL = "natural", "Material natural (caña guadua, bahareque, tapial)"
+        RECICLADO = "reciclado", "Material reciclado (tablas, botellas, neumáticos)"
+        METALICA = "metalica", "Material metálico (alambre de púas)"
+        CONVENCIONAL = (
+            "convencional",
+            "Material convencional (piedra, ladrillo, bloque)",
+        )
+
     clima = models.JSONField(
         default=dict,
         blank=True,
@@ -29,6 +39,14 @@ class Jardin(models.Model):
         max_length=10,
         choices=Tipo,
         default=Tipo.PATIO,
+    )
+    tipo_cerca = models.CharField(
+        "Cerca de seguridad",
+        max_length=16,
+        choices=Cerca,
+        default=Cerca.VIVA,
+        blank=True,
+        help_text="Cómo protegen este espacio. Se refleja en el escenario ilustrado.",
     )
     creado = models.DateTimeField(auto_now_add=True)
 

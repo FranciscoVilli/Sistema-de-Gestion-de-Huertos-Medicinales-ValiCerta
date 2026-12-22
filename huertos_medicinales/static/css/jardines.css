@@ -44,6 +44,19 @@
 .scene-choice input:focus-visible+.scene-choice-card{outline:3px solid #779d47;outline-offset:4px}
 @media(max-width:600px){.scene-options{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
+/* Fence-type picker (panel/jardin_form.html). */
+.fence-options{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;border:0;padding:0;margin:10px 0 0}
+.fence-choice{position:relative;cursor:pointer;min-width:0}
+.fence-choice input{position:absolute;opacity:0;width:1px;height:1px}
+.fence-choice-card{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;padding:14px 6px 10px;border:2px solid #e0e4d6;border-radius:15px;background:#fdfdf7;box-shadow:0 3px 4px #2438210d;transition:border-color .15s}
+.fence-icon{font-size:26px;line-height:1}
+.fence-choice-card strong{text-align:center;font:700 12px Arial,sans-serif}
+.fence-choice .choice-check{display:none;position:absolute;left:8px;top:8px;width:22px;height:22px;border:2px solid white;border-radius:50%;background:#3d642e;color:white;text-align:center;line-height:18px;font-weight:700}
+.fence-choice input:checked+.fence-choice-card{border-color:#375d26;box-shadow:0 0 0 2px #c5dbaa}
+.fence-choice input:checked+.fence-choice-card .choice-check{display:block}
+.fence-choice input:focus-visible+.fence-choice-card{outline:3px solid #779d47;outline-offset:4px}
+@media(max-width:600px){.fence-options{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
 /* Per-scene slot positions: each illustration frames its open space differently.
    Specificity must beat `.home-botanical .slot-N` (loaded after this file on
    panel/inicio.html), hence the repeated `.terrace-scene.escena-*` scoping. */
@@ -52,3 +65,13 @@
 .terrace-scene.escena-interior .slot-1{left:38%;top:62%}.terrace-scene.escena-interior .slot-2{left:55%;top:60%}.terrace-scene.escena-interior .slot-3{left:70%;top:66%}.terrace-scene.escena-interior .slot-4{left:28%;top:76%}.terrace-scene.escena-interior .slot-5{left:48%;top:82%}.terrace-scene.escena-interior .slot-6{left:66%;top:88%}
 .terrace-scene.escena-piso .slot-1{left:25%;top:55%}.terrace-scene.escena-piso .slot-2{left:45%;top:52%}.terrace-scene.escena-piso .slot-3{left:65%;top:55%}.terrace-scene.escena-piso .slot-4{left:20%;top:70%}.terrace-scene.escena-piso .slot-5{left:45%;top:72%}.terrace-scene.escena-piso .slot-6{left:70%;top:72%}
 .terrace-scene.escena-colgado .slot-1{left:28%;top:48%}.terrace-scene.escena-colgado .slot-2{left:40%;top:46%}.terrace-scene.escena-colgado .slot-3{left:52%;top:48%}.terrace-scene.escena-colgado .slot-4{left:64%;top:46%}.terrace-scene.escena-colgado .slot-5{left:82%;top:34%}.terrace-scene.escena-colgado .slot-6{left:92%;top:40%}
+
+/* Fence-type accent framing the scene (panel/inicio.html): a status-free,
+   fixed-order identity cue per material, always paired with the text label
+   in .fence-caption so it is never color-alone. */
+.terrace-scene.cerca-viva{outline:5px dashed #3d642e;outline-offset:-5px}
+.terrace-scene.cerca-natural{outline:6px solid #8a6240;outline-offset:-6px}
+.terrace-scene.cerca-reciclado{outline:6px solid #c9922f;outline-offset:-6px;outline-style:double}
+.terrace-scene.cerca-metalica{outline:4px double #767b7f;outline-offset:-4px}
+.terrace-scene.cerca-convencional{outline:7px solid #6f6256;outline-offset:-7px}
+.fence-caption{display:flex;align-items:center;gap:6px;font:12px Arial;color:#5c6b52;margin-top:4px}

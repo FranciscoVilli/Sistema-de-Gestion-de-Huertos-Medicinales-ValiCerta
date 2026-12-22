@@ -129,6 +129,34 @@ def test_garden_creation_requires_a_type(client, django_user_model):
     assert Jardin.objects.filter(propietario=u, nombre="Sin tipo elegido").count() == 0
 
 
+def test_garden_fence_selection_sets_scene_outline(client, django_user_model):
+    u = django_user_model.objects.create_user(email="fence-test@example.com")
+    client.force_login(u)
+    response = client.post(
+        reverse("garden_new"),
+        {"nombre": "Mi huerto cercado", "tipo": "terreno", "tipo_cerca": "metalica"},
+    )
+    assert response.status_code == 302
+    nuevo = Jardin.objects.get(propietario=u, nombre="Mi huerto cercado")
+    assert nuevo.tipo_cerca == "metalica"
+    response = client.get(reverse("workspace"), {"jardin": nuevo.pk})
+    content = response.content.decode()
+    assert "cerca-metalica" in content
+    assert "Cerca: Material metálico (alambre de púas)" in content
+
+
+def test_garden_without_fence_choice_defaults_to_viva_outline(
+    client,
+    django_user_model,
+):
+    u = django_user_model.objects.create_user(email="no-fence-test@example.com")
+    client.force_login(u)
+    client.post(reverse("garden_new"), {"nombre": "Sin cerca elegida", "tipo": "patio"})
+    nuevo = Jardin.objects.get(propietario=u, nombre="Sin cerca elegida")
+    response = client.get(reverse("workspace"), {"jardin": nuevo.pk})
+    assert "cerca-viva" in response.content.decode()
+
+
 def test_place_move_release_preserves_crop(client, setup):
     u, _other, g, _foreign, p = setup
     unlock(u, "menta")

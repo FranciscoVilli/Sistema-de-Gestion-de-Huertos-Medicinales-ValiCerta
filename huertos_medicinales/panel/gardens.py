@@ -45,10 +45,11 @@ def plantas_desbloqueadas(user):
 class JardinForm(forms.ModelForm):
     class Meta:
         model = Jardin
-        fields = ["nombre", "tipo"]
+        fields = ["nombre", "tipo", "tipo_cerca"]
         widgets = {
             "nombre": forms.TextInput(attrs={"placeholder": "Por ejemplo: Mi balcón"}),
             "tipo": forms.RadioSelect,
+            "tipo_cerca": forms.RadioSelect,
         }
 
 
