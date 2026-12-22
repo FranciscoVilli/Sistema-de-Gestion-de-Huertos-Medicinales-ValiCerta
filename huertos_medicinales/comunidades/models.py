@@ -220,6 +220,61 @@ class Bodega(models.Model):
         return f"Bodega: {self.huerto_real.comunidad}"
 
 
+class ValidacionMSP(models.Model):
+    """Checklist que llena el personal del Ministerio de Salud Pública tras
+    visitar presencialmente la comunidad. No reemplaza la visita: solo
+    registra su resultado."""
+
+    comunidad = models.OneToOneField(
+        Comunidad,
+        on_delete=models.CASCADE,
+        related_name="validacion_msp",
+    )
+    informacion_veraz = models.BooleanField(
+        "La información registrada del huerto es veraz",
+        default=False,
+    )
+    responsable_identificable = models.BooleanField(
+        "El responsable es identificable y contactable",
+        default=False,
+    )
+    actividades_evidenciadas = models.BooleanField(
+        "Las actividades registradas cuentan con evidencia real",
+        default=False,
+    )
+    condiciones_adecuadas = models.BooleanField(
+        "El huerto cumple con condiciones adecuadas de cultivo",
+        default=False,
+    )
+    observaciones = models.TextField(
+        "Observaciones de la visita",
+        max_length=1000,
+        blank=True,
+    )
+    fecha_visita = models.DateField("Fecha de la visita")
+    revisor = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.PROTECT,
+        related_name="validaciones_msp",
+    )
+    actualizada = models.DateTimeField(auto_now=True)
+
+    def __str__(self):
+        estado = "Cumple" if self.cumple else "No cumple"
+        return f"Validación MSP: {self.comunidad} ({estado})"
+
+    @property
+    def cumple(self):
+        return all(
+            [
+                self.informacion_veraz,
+                self.responsable_identificable,
+                self.actividades_evidenciadas,
+                self.condiciones_adecuadas,
+            ],
+        )
+
+
 class Miembro(models.Model):
     class Estado(models.TextChoices):
         SOLICITADA = "solicitada", "Solicitud enviada"

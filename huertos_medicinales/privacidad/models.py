@@ -30,3 +30,12 @@ class AceptacionCondiciones(models.Model):
 
     def __str__(self):
         return f"Condiciones {self.version}: {self.usuario_id}"
+
+
+class AceptacionReglasForo(models.Model):
+    usuario = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT)
+    version = models.CharField(max_length=24)
+    creada = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return f"Reglas del foro {self.version}: {self.usuario_id}"

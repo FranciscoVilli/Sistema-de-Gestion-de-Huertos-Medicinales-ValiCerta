@@ -36,6 +36,12 @@ urlpatterns = [
     path("reglas/", community.reglas, name="reglas"),
     path("ranking/", views.ranking, name="ranking"),
     path("auditoria/", views.auditoria, name="auditoria"),
+    path("validacion-msp/", views.validacion_msp, name="validacion_msp"),
+    path(
+        "validacion-msp/<uuid:pk>/",
+        views.validacion_msp_form,
+        name="validacion_msp_form",
+    ),
     path("mapa/datos/", community.map_data, name="map_data"),
     path("preguntas/nueva/", community.question_edit, name="nueva_pregunta"),
     path("preguntas/<int:pk>/", community.question, name="pregunta"),

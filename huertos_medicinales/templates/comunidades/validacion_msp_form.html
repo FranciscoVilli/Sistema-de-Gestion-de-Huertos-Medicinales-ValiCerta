@@ -1,0 +1,26 @@
+{% extends "comunidades/community_base.html" %}
+
+{% load static %}
+
+{% block title %}Validación MSP · {{ comunidad.nombre }} · Huertos{% endblock %}
+{% block css %}{{ block.super }}<link rel="stylesheet"
+      href="{% static 'css/community-auditoria.css' %}" />{% endblock %}
+{% block main %}
+  <a class="back-link" href="{% url 'comunidades:validacion_msp' %}">← Validación MSP</a>
+  <header class="community-header green-header">
+    <div class="community-heading">
+      <span class="community-emblem" aria-hidden="true">📋</span>
+      <div>
+        <h1>{{ comunidad.nombre }}</h1>
+        <p>Marca lo que confirmaste durante la visita presencial. Esta sección no reemplaza la visita.</p>
+      </div>
+    </div>
+  </header>
+  <section class="community-card">
+    <form class="community-form" method="post">
+      {% csrf_token %}
+      {% include "producto/form.html" with form=form %}
+      <button class="purple-button" type="submit">Guardar validación</button>
+    </form>
+  </section>
+{% endblock %}

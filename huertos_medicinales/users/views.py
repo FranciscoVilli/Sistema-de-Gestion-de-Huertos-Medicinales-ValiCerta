@@ -16,6 +16,7 @@ from django.views.generic import RedirectView
 from django.views.generic import UpdateView
 
 from huertos_medicinales.comunidades.access import es_ministerio_trabajo
+from huertos_medicinales.comunidades.access import es_validador_msp
 from huertos_medicinales.users.forms import FotoPerfilForm
 from huertos_medicinales.users.forms import UserProfileForm
 from huertos_medicinales.users.models import User
@@ -85,4 +86,6 @@ def entry(request):
         return redirect("account_login")
     if es_ministerio_trabajo(request.user):
         return redirect("comunidades:auditoria")
+    if es_validador_msp(request.user):
+        return redirect("comunidades:validacion_msp")
     return redirect("workspace")

@@ -1,0 +1,67 @@
+{% extends "comunidades/community_base.html" %}
+
+{% load static %}
+
+{% block title %}Validación MSP · Huertos{% endblock %}
+{% block css %}{{ block.super }}<link rel="stylesheet"
+      href="{% static 'css/community-auditoria.css' %}" />{% endblock %}
+{% block main %}
+  <header class="community-header green-header">
+    <div class="community-heading">
+      <span class="community-emblem" aria-hidden="true">📋</span>
+      <div>
+        <h1>Validación MSP</h1>
+        <p>Registra el resultado de la visita presencial a cada comunidad.</p>
+      </div>
+    </div>
+  </header>
+  {% include "comunidades/navigation.html" %}
+  <section class="community-card ranking-list">
+    <div class="card-heading">
+      <h2>Comunidades</h2>
+      <span>{{ comunidades|length }} en total</span>
+    </div>
+    {% if comunidades %}
+      <div class="ranking-table-wrap">
+        <table>
+          <caption class="sr-only">Comunidades registradas con su estado de validación del MSP</caption>
+          <thead>
+            <tr>
+              <th scope="col">Comunidad</th>
+              <th scope="col">Provincia</th>
+              <th scope="col">Estado de validación</th>
+              <th scope="col">Última visita</th>
+              <th scope="col"></th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for comunidad in comunidades %}
+              <tr>
+                <th scope="row">{{ comunidad.nombre }}</th>
+                <td>{{ comunidad.provincia|default:"—" }}</td>
+                <td>
+                  {% if comunidad.validacion_msp %}
+                    {% if comunidad.validacion_msp.cumple %}
+                      <span class="estado-badge status-good">Cumple</span>
+                    {% else %}
+                      <span class="estado-badge status-critical">No cumple</span>
+                    {% endif %}
+                  {% else %}
+                    <span class="estado-badge status-warning">Sin revisar</span>
+                  {% endif %}
+                </td>
+                <td>{{ comunidad.validacion_msp.fecha_visita|date:"d/m/Y"|default:"—" }}</td>
+                <td>
+                  <a class="purple-button"
+                     href="{% url 'comunidades:validacion_msp_form' comunidad.pk %}">Revisar</a>
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <p>Todavía no hay comunidades registradas.</p>
+    {% endif %}
+  </section>
+{% endblock %}

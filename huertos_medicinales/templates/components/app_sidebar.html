@@ -1,9 +1,13 @@
 <aside class="sidebar" aria-label="Navegación de Huertos"><a class="brand"
-   href="{% if es_ministerio_trabajo %}{% url 'comunidades:auditoria' %}{% else %}{% url 'workspace' %}{% endif %}"><svg aria-hidden="true"><use href="#i-sprout" /></svg><span>Huertos<br />Medicinales</span></a><nav aria-label="Menú principal">
+   href="{% if es_ministerio_trabajo %}{% url 'comunidades:auditoria' %}{% elif es_validador_msp %}{% url 'comunidades:validacion_msp' %}{% else %}{% url 'workspace' %}{% endif %}"><svg aria-hidden="true"><use href="#i-sprout" /></svg><span>Huertos<br />Medicinales</span></a><nav aria-label="Menú principal">
   {% if es_ministerio_trabajo %}
     <a href="{% url 'comunidades:auditoria' %}"
        class="active"
        aria-current="page"><svg aria-hidden="true"><use href="#i-layers" /></svg>Auditoría</a>
+  {% elif es_validador_msp %}
+    <a href="{% url 'comunidades:validacion_msp' %}"
+       class="active"
+       aria-current="page"><svg aria-hidden="true"><use href="#i-layers" /></svg>Validación MSP</a>
   {% else %}
     {% with route=request.resolver_match.url_name namespace=request.resolver_match.namespace %}
       <a href="{% url 'workspace' %}"

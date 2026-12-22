@@ -14,6 +14,7 @@ from huertos_medicinales.users.forms import UserSignupForm
 
 from .checks import legal_production_check
 from .models import AceptacionCondiciones
+from .models import AceptacionReglasForo
 from .models import PreferenciaCookies
 from .preferences import COOKIE_MAX_AGE
 from .preferences import COOKIE_NAME
@@ -133,6 +134,19 @@ def test_condiciones_no_aceptadas_impiden_registro():
     assert "aceptar_condiciones" in form.errors
 
 
+def test_reglas_foro_no_aceptadas_impiden_registro():
+    form = UserSignupForm(
+        data={
+            "email": "nuevo2@example.com",
+            "password1": "Clave-prueba-9843!",
+            "password2": "Clave-prueba-9843!",
+            "aceptar_condiciones": "on",
+        },
+    )
+    assert not form.is_valid()
+    assert "aceptar_reglas_foro" in form.errors
+
+
 def test_no_hay_aprobacion_legal_ficticia():
     assert any(error.id == "privacidad.E001" for error in legal_production_check(None))
     profile = {
@@ -178,11 +192,13 @@ def test_registro_guarda_condiciones_sin_autorizar_mapas(client, django_user_mod
             "password1": "Clave-prueba-9843!",
             "password2": "Clave-prueba-9843!",
             "aceptar_condiciones": "on",
+            "aceptar_reglas_foro": "on",
         },
     )
     assert response.status_code == HTTPStatus.FOUND
     user = django_user_model.objects.get(email="condiciones@example.com")
     assert AceptacionCondiciones.objects.get(usuario=user).version == VERSION
+    assert AceptacionReglasForo.objects.get(usuario=user).version == VERSION
     assert COOKIE_NAME not in response.cookies
     assert not PreferenciaCookies.objects.filter(
         usuario=user,

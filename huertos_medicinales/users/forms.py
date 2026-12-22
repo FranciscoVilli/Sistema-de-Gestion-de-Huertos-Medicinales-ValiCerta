@@ -10,6 +10,7 @@ from django.utils.html import format_html
 from django.utils.translation import gettext_lazy as _
 
 from huertos_medicinales.privacidad.models import AceptacionCondiciones
+from huertos_medicinales.privacidad.models import AceptacionReglasForo
 from huertos_medicinales.privacidad.preferences import VERSION
 
 from .models import User
@@ -41,6 +42,10 @@ class UserSignupForm(SignupForm):
         label="He leído las condiciones de uso y las acepto",
         required=True,
     )
+    aceptar_reglas_foro = forms.BooleanField(
+        label="He leído las reglas de participación en el foro y las acepto",
+        required=True,
+    )
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
@@ -51,12 +56,18 @@ class UserSignupForm(SignupForm):
             reverse("privacidad:condiciones"),
             reverse("privacidad:aviso"),
         )
+        self.fields["aceptar_reglas_foro"].help_text = format_html(
+            '<a href="{}" target="_blank" rel="noopener">Reglas de participación '
+            "en el foro</a>.",
+            reverse("comunidades:reglas"),
+        )
 
     @transaction.atomic
     def save(self, request):
 
         user = super().save(request)
         AceptacionCondiciones.objects.create(usuario=user, version=VERSION)
+        AceptacionReglasForo.objects.create(usuario=user, version=VERSION)
         return user
 
 

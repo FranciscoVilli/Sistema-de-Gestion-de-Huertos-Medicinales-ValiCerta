@@ -12,6 +12,7 @@ from .models import Pregunta
 
 REQUIRED_PROFILE = ("name", "fecha_nacimiento", "genero", "telefono", "direccion")
 GRUPO_MINISTERIO_TRABAJO = "Ministerio de Trabajo"
+GRUPO_MSP = "MSP"
 
 
 def profile_complete(user):
@@ -63,6 +64,24 @@ def require_ministerio_trabajo(view):
             messages.error(
                 request,
                 "Esta sección es exclusiva del Ministerio de Trabajo.",
+            )
+            return redirect(reverse("comunidades:listado"))
+        return view(request, *args, **kwargs)
+
+    return wrapped
+
+
+def es_validador_msp(user):
+    return user.is_authenticated and user.groups.filter(name=GRUPO_MSP).exists()
+
+
+def require_validador_msp(view):
+    @wraps(view)
+    def wrapped(request, *args, **kwargs):
+        if not es_validador_msp(request.user):
+            messages.error(
+                request,
+                "Esta sección es exclusiva del personal del MSP.",
             )
             return redirect(reverse("comunidades:listado"))
         return view(request, *args, **kwargs)

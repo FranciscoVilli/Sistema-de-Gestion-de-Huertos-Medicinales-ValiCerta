@@ -1,5 +1,5 @@
 <nav class="green-tabs section-navigation"
-     aria-label="Secciones de comunidad">{% if es_ministerio_trabajo %}<a href="{% url 'comunidades:auditoria' %}" class="active"><svg><use href="#i-layers" /></svg>Auditoría</a>{% else %}<a href="{% url 'comunidades:listado' %}"
+     aria-label="Secciones de comunidad">{% if es_ministerio_trabajo %}<a href="{% url 'comunidades:auditoria' %}" class="active"><svg><use href="#i-layers" /></svg>Auditoría</a>{% elif es_validador_msp %}<a href="{% url 'comunidades:validacion_msp' %}" class="active"><svg><use href="#i-layers" /></svg>Validación MSP</a>{% else %}<a href="{% url 'comunidades:listado' %}"
    {% if section == 'foro' %}class="active"{% endif %}><svg><use href="#i-note" /></svg>Foro general</a><a href="{% url 'comunidades:listado' %}?vista=comunidades"
    {% if section == 'comunidades' %}class="active"{% endif %}><svg><use href="#i-people" /></svg>Mis comunidades</a><a href="{% url 'comunidades:listado' %}?vista=mapa"
    {% if section == 'mapa' %}class="active"{% endif %}><svg><use href="#i-map" /></svg>Mapa de huertos</a><a href="{% url 'comunidades:ranking' %}"

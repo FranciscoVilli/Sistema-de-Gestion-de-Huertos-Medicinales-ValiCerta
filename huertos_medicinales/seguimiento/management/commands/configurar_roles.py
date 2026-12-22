@@ -18,6 +18,11 @@ class Command(BaseCommand):
                 "comunidades",
                 ["view_comunidad", "view_miembro"],
             ),
+            (
+                "MSP",
+                "comunidades",
+                ["view_comunidad", "add_validacionmsp", "change_validacionmsp"],
+            ),
         ]:
             group, _ = Group.objects.get_or_create(name=name)
             group.permissions.add(

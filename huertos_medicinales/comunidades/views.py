@@ -16,12 +16,14 @@ from django.views.decorators.http import require_POST
 from .access import profile_complete
 from .access import require_ministerio_trabajo
 from .access import require_profile
+from .access import require_validador_msp
 from .auditoria import resumen_nacional
 from .forms import AgregarPorCodigoForm
 from .forms import BodegaForm
 from .forms import ComunidadForm
 from .forms import HuertoRealForm
 from .forms import SolicitudMiembroForm
+from .forms import ValidacionMSPForm
 from .models import CertificacionTalento
 from .models import Comunidad
 from .models import EventoComunidad
@@ -44,6 +46,44 @@ def auditoria(request):
         request,
         "comunidades/auditoria.html",
         {"section": "auditoria", "resumen": resumen, "max_provincia": max_provincia},
+    )
+
+
+@login_required
+@require_validador_msp
+@never_cache
+@require_GET
+def validacion_msp(request):
+    comunidades = (
+        Comunidad.objects.exclude(estado=Comunidad.Estado.RETIRADA)
+        .select_related("validacion_msp")
+        .order_by("nombre")
+    )
+    return render(
+        request,
+        "comunidades/validacion_msp.html",
+        {"section": "validacion_msp", "comunidades": comunidades},
+    )
+
+
+@login_required
+@require_validador_msp
+@require_http_methods(["GET", "POST"])
+def validacion_msp_form(request, pk):
+    comunidad = get_object_or_404(Comunidad, pk=pk)
+    validacion = getattr(comunidad, "validacion_msp", None)
+    form = ValidacionMSPForm(request.POST or None, instance=validacion)
+    if request.method == "POST" and form.is_valid():
+        validacion = form.save(commit=False)
+        validacion.comunidad = comunidad
+        validacion.revisor = request.user
+        validacion.save()
+        messages.success(request, "Validación guardada.")
+        return redirect("comunidades:validacion_msp")
+    return render(
+        request,
+        "comunidades/validacion_msp_form.html",
+        {"section": "validacion_msp", "comunidad": comunidad, "form": form},
     )
 
 

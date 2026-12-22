@@ -207,6 +207,8 @@ class ActividadCalendario(models.Model):
         ("revision", "Revisión"),
         ("foto", "Fotografía"),
         ("poda", "Poda"),
+        ("bano_planta", "Baño de la planta"),
+        ("limpieza", "Limpieza"),
         ("cosecha", "Cosecha"),
         ("secado", "Secado"),
         ("empaquetado", "Empaquetado"),

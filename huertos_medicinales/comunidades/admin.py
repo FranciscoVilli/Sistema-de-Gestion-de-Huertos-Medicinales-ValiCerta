@@ -17,6 +17,7 @@ from .models import Mision
 from .models import PerfilComunitario
 from .models import Pregunta
 from .models import Respuesta
+from .models import ValidacionMSP
 
 
 @admin.register(Comunidad)
@@ -204,3 +205,9 @@ class PerfilComunitarioAdmin(SoloLectura):
 class JardinCompartidoAdmin(SoloLectura):
     list_display = ["jardin", "localidad", "visible", "actualizada"]
     list_filter = ["visible"]
+
+
+@admin.register(ValidacionMSP)
+class ValidacionMSPAdmin(SoloLectura):
+    list_display = ["comunidad", "cumple", "fecha_visita", "revisor", "actualizada"]
+    list_filter = ["fecha_visita"]

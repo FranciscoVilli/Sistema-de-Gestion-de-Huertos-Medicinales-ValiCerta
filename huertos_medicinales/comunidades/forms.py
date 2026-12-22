@@ -6,6 +6,7 @@ from .models import Bodega
 from .models import Comunidad
 from .models import HuertoReal
 from .models import Miembro
+from .models import ValidacionMSP
 
 # Largo del codigo unico de cada persona.
 LARGO_CODIGO = 6
@@ -126,3 +127,20 @@ class BodegaForm(forms.ModelForm):
             "tiene_espacio_abonos",
             "detalle_abonos",
         ]
+
+
+class ValidacionMSPForm(forms.ModelForm):
+    class Meta:
+        model = ValidacionMSP
+        fields = [
+            "informacion_veraz",
+            "responsable_identificable",
+            "actividades_evidenciadas",
+            "condiciones_adecuadas",
+            "fecha_visita",
+            "observaciones",
+        ]
+        widgets = {
+            "fecha_visita": forms.DateInput(attrs={"type": "date"}),
+            "observaciones": forms.Textarea(attrs={"rows": 3}),
+        }
