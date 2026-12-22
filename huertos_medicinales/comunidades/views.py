@@ -14,7 +14,9 @@ from django.views.decorators.http import require_http_methods
 from django.views.decorators.http import require_POST
 
 from .access import profile_complete
+from .access import require_ministerio_trabajo
 from .access import require_profile
+from .auditoria import resumen_nacional
 from .forms import AgregarPorCodigoForm
 from .forms import BodegaForm
 from .forms import ComunidadForm
@@ -26,6 +28,23 @@ from .models import EventoComunidad
 from .models import Miembro
 from .rankings import standings
 from .recomendaciones import recomendar_suelo_agua_abono
+
+
+@login_required
+@require_ministerio_trabajo
+@never_cache
+@require_GET
+def auditoria(request):
+    resumen = resumen_nacional()
+    max_provincia = max(
+        (total for _, total in resumen["comunidades_por_provincia"]),
+        default=0,
+    )
+    return render(
+        request,
+        "comunidades/auditoria.html",
+        {"section": "auditoria", "resumen": resumen, "max_provincia": max_provincia},
+    )
 
 
 @never_cache

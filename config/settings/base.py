@@ -207,6 +207,7 @@ TEMPLATES = [
                 "huertos_medicinales.users.context_processors.allauth_settings",
                 "huertos_medicinales.aprendizaje.context_processors.nivel_actual",
                 "huertos_medicinales.panel.context_processors.notificaciones",
+                "huertos_medicinales.comunidades.context_processors.ministerio_trabajo",
             ],
         },
     },

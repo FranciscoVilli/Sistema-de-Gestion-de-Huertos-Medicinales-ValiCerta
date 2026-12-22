@@ -1,0 +1,184 @@
+{% extends "comunidades/community_base.html" %}
+
+{% load static %}
+
+{% block title %}Auditoría nacional · Huertos{% endblock %}
+{% block css %}{{ block.super }}<link rel="stylesheet"
+      href="{% static 'css/community-auditoria.css' %}" />{% endblock %}
+{% block main %}
+  <header class="community-header green-header">
+    <div class="community-heading">
+      <span class="community-emblem" aria-hidden="true">⚖</span>
+      <div>
+        <h1>Auditoría nacional</h1>
+        <p>Progreso y alcance de todas las comunidades registradas, para el Ministerio de Trabajo.</p>
+      </div>
+    </div>
+  </header>
+  {% include "comunidades/navigation.html" %}
+  <section class="stats home-stats">
+    <article>
+      <svg>
+        <use href="#i-people" />
+      </svg>
+      <div><strong>{{ resumen.total_comunidades }}</strong><span>Comunidades registradas</span></div>
+      <svg class="stat-leaf" aria-hidden="true">
+        <use href="#i-leaf-sprig" />
+      </svg>
+    </article>
+    <article>
+      <svg>
+        <use href="#i-people" />
+      </svg>
+      <div><strong>{{ resumen.total_miembros }}</strong><span>Integrantes totales</span></div>
+      <svg class="stat-leaf" aria-hidden="true">
+        <use href="#i-leaf-sprig" />
+      </svg>
+    </article>
+    <article>
+      <svg>
+        <use href="#i-sprout" />
+      </svg>
+      <div><strong>{{ resumen.total_puntos }}</strong><span>Puntos comunitarios</span></div>
+      <svg class="stat-leaf" aria-hidden="true">
+        <use href="#i-leaf-sprig" />
+      </svg>
+    </article>
+    <article>
+      <svg>
+        <use href="#i-calendar" />
+      </svg>
+      <div><strong>{{ resumen.total_actividades }}</strong><span>Actividades de cultivo completadas</span></div>
+      <svg class="stat-leaf" aria-hidden="true">
+        <use href="#i-leaf-sprig" />
+      </svg>
+    </article>
+    <article>
+      <svg>
+        <use href="#i-camera" />
+      </svg>
+      <div><strong>{{ resumen.total_observaciones }}</strong><span>Observaciones registradas</span></div>
+      <svg class="stat-leaf" aria-hidden="true">
+        <use href="#i-leaf-sprig" />
+      </svg>
+    </article>
+    <article>
+      <svg>
+        <use href="#i-mortar" />
+      </svg>
+      <div><strong>{{ resumen.total_talentos }}</strong><span>Talentos certificados</span></div>
+      <svg class="stat-leaf" aria-hidden="true">
+        <use href="#i-leaf-sprig" />
+      </svg>
+    </article>
+  </section>
+  <section class="community-card audit-section">
+    <div class="card-heading">
+      <h2>Comunidades por estado</h2>
+      <span>{{ resumen.total_comunidades }} en total</span>
+    </div>
+    <ul class="bar-chart">
+      {% for fila in resumen.por_estado %}
+        <li>
+          <span class="bar-label"><span class="bar-dot {{ fila.color }}"
+      aria-hidden="true"></span>{{ fila.label }}</span>
+          <span class="bar-track">
+            <span class="bar-fill {{ fila.color }}"
+                  style="width:{% widthratio fila.total resumen.total_comunidades 100 %}%"
+                  title="{{ fila.label }}: {{ fila.total }}"></span>
+          </span>
+          <span class="bar-value">{{ fila.total }}</span>
+        </li>
+      {% endfor %}
+    </ul>
+  </section>
+  <section class="community-card audit-section">
+    <div class="card-heading">
+      <h2>Integrantes por estado</h2>
+      <span>{{ resumen.total_miembros }} en total</span>
+    </div>
+    <ul class="bar-chart">
+      {% for fila in resumen.miembros_por_estado %}
+        <li>
+          <span class="bar-label"><span class="bar-dot {{ fila.color }}"
+      aria-hidden="true"></span>{{ fila.label }}</span>
+          <span class="bar-track">
+            <span class="bar-fill {{ fila.color }}"
+                  style="width:{% widthratio fila.total resumen.total_miembros 100 %}%"
+                  title="{{ fila.label }}: {{ fila.total }}"></span>
+          </span>
+          <span class="bar-value">{{ fila.total }}</span>
+        </li>
+      {% endfor %}
+    </ul>
+  </section>
+  <section class="community-card audit-section">
+    <div class="card-heading">
+      <h2>Comunidades por provincia</h2>
+      <span>Mayor presencia primero</span>
+    </div>
+    {% if resumen.comunidades_por_provincia %}
+      <ul class="bar-chart">
+        {% for provincia, total in resumen.comunidades_por_provincia %}
+          <li>
+            <span class="bar-label">{{ provincia }}</span>
+            <span class="bar-track">
+              <span class="bar-fill status-brand"
+                    style="width:{% widthratio total max_provincia 100 %}%"
+                    title="{{ provincia }}: {{ total }}"></span>
+            </span>
+            <span class="bar-value">{{ total }}</span>
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p>Todavía no hay comunidades registradas.</p>
+    {% endif %}
+  </section>
+  <section class="community-card ranking-list">
+    <div class="card-heading">
+      <h2>Detalle por comunidad</h2>
+      <span>Mayor puntaje primero</span>
+    </div>
+    {% if resumen.comunidades_tabla %}
+      <div class="ranking-table-wrap">
+        <table>
+          <caption class="sr-only">Todas las comunidades registradas, con su estado, provincia, integrantes y puntos</caption>
+          <thead>
+            <tr>
+              <th scope="col">Comunidad</th>
+              <th scope="col">Provincia</th>
+              <th scope="col">Estado</th>
+              <th scope="col">Integrantes aprobados</th>
+              <th scope="col">Puntos</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for fila in resumen.comunidades_tabla %}
+              <tr>
+                <th scope="row">{{ fila.comunidad.nombre }}</th>
+                <td>{{ fila.comunidad.provincia|default:"—" }}</td>
+                <td>
+                  {% for opcion in resumen.por_estado %}
+                    {% if opcion.valor == fila.comunidad.estado %}
+                      <span class="estado-badge {{ opcion.color }}">{{ opcion.label }}</span>
+                    {% endif %}
+                  {% endfor %}
+                </td>
+                <td>{{ fila.miembros_aprobados }}</td>
+                <td><strong>{{ fila.puntos }} puntos</strong></td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <p>Todavía no hay comunidades registradas.</p>
+    {% endif %}
+  </section>
+  <details class="community-card ranking-rules">
+    <summary>¿Qué incluye esta auditoría?</summary>
+    <p>Se incluyen todas las comunidades registradas en el sistema, sin importar su estado de publicación. Los puntos, actividades, observaciones y talentos certificados se cuentan solo para integrantes con membresía aprobada, igual que en el ranking público.</p>
+    <p>Los totales se recalculan al abrir esta página. Esta sección es de solo lectura y exclusiva del Ministerio de Trabajo.</p>
+  </details>
+{% endblock %}

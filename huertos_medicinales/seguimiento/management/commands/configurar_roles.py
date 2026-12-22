@@ -13,6 +13,11 @@ class Command(BaseCommand):
                 "comunidades",
                 ["view_comunidad", "view_eventocomunidad", "publicar_comunidad"],
             ),
+            (
+                "Ministerio de Trabajo",
+                "comunidades",
+                ["view_comunidad", "view_miembro"],
+            ),
         ]:
             group, _ = Group.objects.get_or_create(name=name)
             group.permissions.add(

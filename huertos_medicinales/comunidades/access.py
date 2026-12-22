@@ -11,6 +11,7 @@ from .models import Miembro
 from .models import Pregunta
 
 REQUIRED_PROFILE = ("name", "fecha_nacimiento", "genero", "telefono", "direccion")
+GRUPO_MINISTERIO_TRABAJO = "Ministerio de Trabajo"
 
 
 def profile_complete(user):
@@ -41,6 +42,29 @@ def require_profile(view):
                     reverse("comunidades:listado") + "?comunidad=" + str(kwargs["pk"])
                 )
             return redirect(reverse("users:update") + "?" + urlencode({"next": target}))
+        return view(request, *args, **kwargs)
+
+    return wrapped
+
+
+def es_ministerio_trabajo(user):
+    return (
+        user.is_authenticated
+        and user.groups.filter(
+            name=GRUPO_MINISTERIO_TRABAJO,
+        ).exists()
+    )
+
+
+def require_ministerio_trabajo(view):
+    @wraps(view)
+    def wrapped(request, *args, **kwargs):
+        if not es_ministerio_trabajo(request.user):
+            messages.error(
+                request,
+                "Esta sección es exclusiva del Ministerio de Trabajo.",
+            )
+            return redirect(reverse("comunidades:listado"))
         return view(request, *args, **kwargs)
 
     return wrapped

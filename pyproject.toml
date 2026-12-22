@@ -77,6 +77,8 @@ js.indent_size = 2
 # H021: el porcentaje de avance llega como variable CSS en linea (style="--progress:…").
 # H020: el <i> vacio es el punto de color de cada actividad, dibujado por calendario.css.
 per-file-ignores."huertos_medicinales/templates/aprendizaje/block_detail.html" = "H021"
+# H021: el ancho de cada barra del grafico llega como porcentaje calculado en la vista.
+per-file-ignores."huertos_medicinales/templates/comunidades/auditoria.html" = "H021"
 per-file-ignores."huertos_medicinales/templates/pages/learning.html" = "H021"
 per-file-ignores."huertos_medicinales/templates/panel/calendario.html" = "H020"
 

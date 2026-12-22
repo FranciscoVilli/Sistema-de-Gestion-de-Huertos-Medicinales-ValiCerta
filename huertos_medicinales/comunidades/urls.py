@@ -35,6 +35,7 @@ urlpatterns = [
     path("", community.hub, name="listado"),
     path("reglas/", community.reglas, name="reglas"),
     path("ranking/", views.ranking, name="ranking"),
+    path("auditoria/", views.auditoria, name="auditoria"),
     path("mapa/datos/", community.map_data, name="map_data"),
     path("preguntas/nueva/", community.question_edit, name="nueva_pregunta"),
     path("preguntas/<int:pk>/", community.question, name="pregunta"),
